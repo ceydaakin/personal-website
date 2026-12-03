@@ -43,7 +43,7 @@ const hasResearch = siteConfig.research && siteConfig.research.length > 0;
                       {item.metrics.map((m) => (
                         <div class="rounded-md bg-gray-50 border border-gray-100 p-3">
                           <dt class="text-xs text-gray-500">{m.label}</dt>
-                          <dd class="text-lg font-bold leading-snug tabular-nums" style={`color: ${siteConfig.accentColor}`}>
+                          <dd class="font-mono text-lg font-bold leading-snug tabular-nums" style={`color: ${siteConfig.accentColor}`}>
                             {m.value}
                           </dd>
                         </div>
@@ -63,7 +63,7 @@ const hasResearch = siteConfig.research && siteConfig.research.length > 0;
                   {item.skills && item.skills.length > 0 && (
                     <div class="flex flex-wrap gap-1.5 sm:gap-2 pt-4">
                       {item.skills.map((skill) => (
-                        <span class="px-2.5 sm:px-3 py-1 bg-gray-900 text-white rounded-md text-xs sm:text-sm font-medium">
+                        <span class="px-2.5 sm:px-3 py-1 bg-gray-900 text-white rounded-md font-mono text-xs sm:text-sm font-medium">
                           {skill}
                         </span>
                       ))}
