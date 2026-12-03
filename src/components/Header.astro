@@ -22,6 +22,18 @@ const hasEducation = siteConfig.education && siteConfig.education.length > 0;
         </a>
       </li>
       {
+        hasExperience && (
+          <li>
+            <a
+              href="/#experience"
+              class="text-gray-700 hover:text-black transition-colors font-medium"
+            >
+              Experience
+            </a>
+          </li>
+        )
+      }
+      {
         hasResearch && (
           <li>
             <a
@@ -41,18 +53,6 @@ const hasEducation = siteConfig.education && siteConfig.education.length > 0;
               class="text-gray-700 hover:text-black transition-colors font-medium"
             >
               Projects
-            </a>
-          </li>
-        )
-      }
-      {
-        hasExperience && (
-          <li>
-            <a
-              href="/#experience"
-              class="text-gray-700 hover:text-black transition-colors font-medium"
-            >
-              Experience
             </a>
           </li>
         )
