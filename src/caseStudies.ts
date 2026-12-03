@@ -338,14 +338,14 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: "ios-app-portfolio",
     kind: "Work",
-    title: "Five live iOS apps from one template",
+    title: "Eight live iOS apps from one template",
     role: "Mobile App Developer",
     org: "Sentez",
     dateRange: "Oct 2025 – Present",
     summary:
-      "Five apps on the App Store ship from one shared React Native / Expo and Swift template with vision-LLM inference and subscriptions. I own the subscription and billing module that their recurring revenue runs on.",
+      "Eight apps on the App Store ship from one shared React Native / Expo and Swift template with vision-LLM inference and subscriptions. I own the subscription and billing module that their recurring revenue runs on.",
     metrics: [
-      { label: "Live App Store apps", value: "5" },
+      { label: "Live App Store apps", value: "8" },
       { label: "Analytics providers fed by one dispatcher", value: "3" },
     ],
     sections: [
@@ -355,6 +355,7 @@ export const caseStudies: CaseStudy[] = [
           "FamilyCode (Ancestry & Origins): AI origin reports and interactive family trees, with automatic PII sanitisation before anything reaches analytics.",
           "SIGMA (Looksmaxxing AI): vision-LLM facial analysis, with one event dispatcher fanning out to three analytics providers.",
           "Stamp Appraisal, Banknote ID and Retro ID: identification and valuation of stamps, currency and vintage electronics from a single photo.",
+          "Stalker, Inkfit and Textopia ship from the same template."
         ],
       },
       {

@@ -3,7 +3,7 @@ export const siteConfig = {
   name: "Ceyda Akın",
   title: "Software Engineer · Backend & Infrastructure · AI Agent Integrations · Encrypted ML Research",
   description:
-    "Ceyda Akın, software engineer: AI agent integrations (MCP, OAuth), Go microservices on Kubernetes, fast encrypted inference research, five live iOS apps and a Unity puzzle game.",
+    "Ceyda Akın, software engineer: AI agent integrations (MCP, OAuth), Go microservices on Kubernetes, fast encrypted inference research, eight live iOS apps and a Unity puzzle game.",
   siteUrl: "https://ceydaakin.vercel.app",
   accentColor: "#c2410c",
   social: {
@@ -12,7 +12,7 @@ export const siteConfig = {
     github: "https://github.com/ceydaakin",
   },
   aboutMe:
-    "Computer Engineering student at Istanbul Technical University with over a year of professional engineering work. I run a Go microservice backend on a self-managed Kubernetes (k3s) cluster at Feast, build AI agent integrations (MCP, OAuth, Slack and email tools, guarded database queries) as a Forward Deployed Engineer at Qualia, and own the subscription and billing module of live iOS apps at Sentez. In research I made CKKS homomorphic-encryption inference 315× faster so it can explain its own predictions, and automated a 30-genome comparative genomics pipeline. In practice that means retries with backoff, alerts that fire only when an outage is real, and queries refused before they scan a whole collection.",
+    "Computer Engineering student at Istanbul Technical University with over a year of professional engineering work. I run a Go microservice backend on a self-managed Kubernetes (k3s) cluster at feast, build AI agent integrations (MCP, OAuth, Slack and email tools, guarded database queries) as a Forward Deployed Engineer at Qualia, and own the subscription and billing module of live iOS apps at Sentez. In research I made CKKS homomorphic-encryption inference 315× faster so it can explain its own predictions, and automated a 30-genome comparative genomics pipeline. In practice that means retries with backoff, alerts that fire only when an outage is real, and queries refused before they scan a whole collection.",
   // Editorial layout copy. Segments with serif: true render in the italic serif accent.
   hero: {
     eyebrow: "Software engineer · Istanbul",
@@ -22,10 +22,10 @@ export const siteConfig = {
       [{ text: "owned end to end." }],
     ],
     intro:
-      "Go on Kubernetes at Feast, AI agent integrations at Qualia, billing for live iOS apps at Sentez, and research that made encrypted inference fast enough to explain itself.",
+      "Go on Kubernetes at feast, AI agent integrations at Qualia, billing for live iOS apps at Sentez, and research that made encrypted inference fast enough to explain itself.",
     stats: [
       { value: "315×", label: "faster encrypted inference" },
-      { value: "5", label: "live App Store apps" },
+      { value: "8", label: "live App Store apps" },
       { value: "30", label: "genomes in one pipeline run" },
       { value: "10/10", label: "agent mails formatted after an LLM eval" },
     ],
@@ -164,9 +164,9 @@ export const siteConfig = {
       skills: ["Python", "RAG", "NLI"],
     },
     {
-      name: "Five Live iOS Apps",
+      name: "Eight Live iOS Apps",
       description:
-        "FamilyCode, SIGMA, Stamp Appraisal, Banknote ID and Retro ID ship from one shared React Native / Swift template: vision-LLM inference, subscriptions with server-to-server renewal webhooks, and one event dispatcher fanning out to Mixpanel, Firebase and Adjust.",
+        "FamilyCode, SIGMA, Stamp Appraisal, Banknote ID, Retro ID, Stalker, Inkfit and Textopia ship from one shared React Native / Swift template: vision-LLM inference, subscriptions with server-to-server renewal webhooks, and one event dispatcher fanning out to Mixpanel, Firebase and Adjust.",
       caseStudy: "ios-app-portfolio",
       skills: ["React Native", "Swift", "RevenueCat", "Adapty"],
     },
@@ -204,7 +204,7 @@ export const siteConfig = {
       ],
     },
     {
-      company: "Feast (Remote)",
+      company: "feast (Remote)",
       title: "Backend & Infrastructure Engineer",
       dateRange: "Mar 2026 – Present",
       skills: ["Go", "Kubernetes (k3s)", "REST APIs", "Microservices"],
