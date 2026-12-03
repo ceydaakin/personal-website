@@ -1,34 +1,342 @@
 @import "tailwindcss";
+@import "lenis/dist/lenis.css";
 
 @theme {
-  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+  --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
 }
+
+/*
+ * Tone tokens. Registered so the browser can interpolate them: when a section with another
+ * data-tone crosses the viewport middle, the whole page eases into the new palette instead
+ * of hard-cutting between blocks.
+ */
+@property --bg { syntax: "<color>"; inherits: true; initial-value: #f3f0e8; }
+@property --fg { syntax: "<color>"; inherits: true; initial-value: #141413; }
+@property --muted { syntax: "<color>"; inherits: true; initial-value: #6d6960; }
+@property --line { syntax: "<color>"; inherits: true; initial-value: rgb(20 20 19 / 0.13); }
+@property --accent { syntax: "<color>"; inherits: true; initial-value: #b8441c; }
+@property --card { syntax: "<color>"; inherits: true; initial-value: rgb(255 255 255 / 0.55); }
 
 html {
+  --bg: #f3f0e8;
+  --fg: #141413;
+  --muted: #6d6960;
+  --line: rgb(20 20 19 / 0.13);
+  --accent: #b8441c;
+  --card: rgb(255 255 255 / 0.55);
+  background: var(--bg);
+  color: var(--fg);
+  transition: --bg 1s cubic-bezier(0.22, 1, 0.36, 1), --fg 1s cubic-bezier(0.22, 1, 0.36, 1),
+    --muted 1s cubic-bezier(0.22, 1, 0.36, 1), --line 1s cubic-bezier(0.22, 1, 0.36, 1),
+    --accent 1s cubic-bezier(0.22, 1, 0.36, 1), --card 1s cubic-bezier(0.22, 1, 0.36, 1);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+html[data-tone="stone"] {
+  --bg: #e7e1d4;
+  --card: rgb(255 255 255 / 0.4);
+}
+html[data-tone="ink"] {
+  --bg: #121211;
+  --fg: #eeeae1;
+  --muted: #98948a;
+  --line: rgb(238 234 225 / 0.14);
+  --accent: #e07a4b;
+  --card: rgb(255 255 255 / 0.03);
 }
 
-/* Prose reads in Plex Sans; headings, dates and stack tags keep the Plex Mono character. */
 body {
   font-family: var(--font-sans);
+  background: transparent;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--bg);
 }
 
 h1,
 h2,
 h3 {
-  font-family: var(--font-mono);
   text-wrap: balance;
 }
-
 p,
 li {
   text-wrap: pretty;
 }
 
-a:focus-visible {
-  outline: 2px solid #c2410c;
-  outline-offset: 3px;
-  border-radius: 4px;
+/* Layout */
+.wrap {
+  max-width: 1400px;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+@media (min-width: 640px) {
+  .wrap { padding-inline: 2rem; }
+}
+@media (min-width: 768px) {
+  .wrap { padding-inline: 3rem; }
+}
+.section {
+  padding-block: 8rem;
+}
+@media (min-width: 768px) {
+  .section { padding-block: 11rem; }
+}
+
+.section-last {
+  padding-bottom: 2.5rem !important;
+}
+
+/* Type */
+.display {
+  font-size: clamp(3.4rem, 11vw, 11.5rem);
+  line-height: 0.88;
+  letter-spacing: -0.06em;
+  font-weight: 500;
+}
+.display-md {
+  font-size: clamp(2.6rem, 6.6vw, 6.5rem);
+  line-height: 0.92;
+  letter-spacing: -0.055em;
+  font-weight: 500;
+}
+.hero-display {
+  font-size: clamp(3.1rem, 8.6vw, 9.5rem);
+}
+@media (min-width: 768px) {
+  .hero-display .block > .block {
+    white-space: nowrap;
+  }
+}
+.display em,
+.display-md em {
+  letter-spacing: -0.02em;
+  padding-right: 0.04em;
+}
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--muted);
+}
+.accent-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 0.5rem;
+  border-radius: 999px;
+  background: var(--accent);
+  vertical-align: 1px;
+  animation: pulse 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+.bullet {
+  position: relative;
+  padding-left: 1.25rem;
+}
+.bullet::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.72em;
+  width: 0.55rem;
+  height: 1px;
+  background: var(--accent);
+}
+
+/* Links draw their underline in from the left. */
+.link-draw {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  padding-bottom: 2px;
+  transition: background-size 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.link-draw:hover,
+.link-draw:focus-visible {
+  background-size: 100% 1px;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 48px;
+  padding: 0 1.4rem;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  transition-property: background-color, color, border-color, transform;
+  transition-duration: 0.35s;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+.btn:active {
+  transform: scale(0.97);
+}
+.btn-solid {
+  background: var(--fg);
+  color: var(--bg);
+}
+.btn-solid:hover {
+  background: var(--accent);
+}
+.btn-ghost {
+  border: 1px solid var(--line);
+}
+.btn-ghost:hover {
+  border-color: var(--fg);
+}
+.btn-lg {
+  min-height: 64px;
+  padding: 0 2rem;
+  font-size: 13px;
+  text-transform: none;
+  letter-spacing: 0.02em;
+}
+
+/* Nav */
+.nav-pill {
+  background: color-mix(in oklab, var(--bg) 72%, transparent);
+  border: 1px solid var(--line);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+.nav-indicator {
+  background: var(--fg);
+}
+.nav-pill a[aria-current="true"] {
+  color: var(--bg);
+  transition: color 0.3s;
+}
+.mobile-menu {
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+
+/* Hero */
+.hero-grid {
+  background-image: linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 96px 96px;
+  mask-image: radial-gradient(ellipse 70% 60% at 70% 30%, black 0%, transparent 75%);
+  opacity: 0.55;
+}
+.hero-glow {
+  background: radial-gradient(circle at center, color-mix(in oklab, var(--accent) 22%, transparent) 0%, transparent 62%);
+  filter: blur(20px);
+}
+.hero-mark {
+  font-size: clamp(16rem, 42vw, 44rem);
+  color: transparent;
+  -webkit-text-stroke: 1px var(--line);
+}
+
+/* Experience */
+.timeline-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 999px;
+  background: var(--bg);
+  border: 1px solid var(--accent);
+}
+
+/* Projects: tilt card, cursor-following glow, details that open on hover. */
+.project-card {
+  background: var(--card);
+  transform-style: preserve-3d;
+  transition-property: border-color, background-color, box-shadow;
+  transition-duration: 0.5s;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+.project-card:hover {
+  border-color: color-mix(in oklab, var(--fg) 35%, transparent);
+  box-shadow: 0 30px 60px -30px rgb(20 20 19 / 0.25);
+}
+.card-glow {
+  background: radial-gradient(420px circle at var(--gx) var(--gy), color-mix(in oklab, var(--accent) 14%, transparent), transparent 60%);
+  opacity: 0;
+  transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.project-card:hover .card-glow {
+  opacity: 1;
+}
+.card-arrow {
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.project-card:hover .card-arrow {
+  transform: translate(3px, -3px);
+}
+.card-detail {
+  display: grid;
+  grid-template-rows: 1fr;
+}
+@media (hover: hover) and (pointer: fine) {
+  .card-detail {
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition: grid-template-rows 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .project-card:hover .card-detail,
+  .project-card:focus-visible .card-detail {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+}
+
+/* Research metrics: vertical rules between cells on wide screens. */
+@media (min-width: 768px) {
+  .metric + .metric {
+    border-left: 1px solid var(--line);
+  }
+}
+
+/* Custom cursor (desktop with fine pointer only; Cursor.tsx adds has-cursor). */
+html.has-cursor,
+html.has-cursor a,
+html.has-cursor button {
+  cursor: none;
+}
+.cursor-dot {
+  background: var(--accent);
+}
+.cursor-ring {
+  border-color: color-mix(in oklab, var(--fg) 45%, transparent);
+  color: var(--bg);
+  transition: background-color 0.3s, border-color 0.3s;
+}
+.cursor-ring[data-filled="true"] {
+  background: var(--fg);
+  border-color: var(--fg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    transition: none;
+  }
+  .accent-dot {
+    animation: none;
+  }
+  .card-detail {
+    transition: none !important;
+  }
 }
