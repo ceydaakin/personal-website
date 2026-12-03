@@ -3,7 +3,7 @@ export const siteConfig = {
   name: "Ceyda Akın",
   title: "Software Engineer · Backend, Infrastructure & AI Systems",
   description:
-    "Ceyda Akın, software engineer: Go microservices on Kubernetes, AI agent platform integrations, data pipelines and five live iOS apps.",
+    "Ceyda Akın, software engineer: AI agent integrations (MCP, OAuth), Go microservices on Kubernetes, fast encrypted inference research, five live iOS apps and a Unity puzzle game.",
   siteUrl: "https://ceydaakin.vercel.app",
   accentColor: "#c2410c",
   social: {
@@ -12,7 +12,7 @@ export const siteConfig = {
     github: "https://github.com/ceydaakin",
   },
   aboutMe:
-    "I'm a Computer Engineering student at Istanbul Technical University with over a year of professional experience across three roles. I design and operate a Go microservice backend on a self-managed Kubernetes cluster, build the integrations layer of an AI agent platform, and ship data pipelines with monitoring and alerting built in. On the research side I work on fast encrypted inference with homomorphic encryption (CKKS) and on comparative genomics of lactic acid bacteria. I like owning a problem end to end, failure cases included: retries with backoff, alerts that fire only when an outage is real, and queries that are refused before they scan a whole collection.",
+    "I'm a Computer Engineering student at Istanbul Technical University with over a year of professional experience. As a Forward Deployed Engineer at Qualia I join customer meetings and ship what comes out of them on an AI agent platform; at Feast I design and operate a Go microservice backend on a self-managed Kubernetes cluster; at Sentez I own the subscription and billing module of live iOS apps; and at Vodafone I test consumer offer features through the CI/CD pipeline. On the research side I work on fast encrypted inference with homomorphic encryption (CKKS) and on comparative genomics of lactic acid bacteria, and I build games in Unity with the rules kept in a pure, tested C# core. Each card below links to a longer case study. I like owning a problem end to end, failure cases included: retries with backoff, alerts that fire only when an outage is real, and queries that are refused before they scan a whole collection.",
   skills: [
     "Go",
     "C++",
@@ -28,6 +28,8 @@ export const siteConfig = {
     "PostgreSQL",
     "MongoDB",
     "Apache Airflow",
+    "Unity",
+    "C#",
     "Prometheus",
     "Grafana",
     "CI/CD",
@@ -49,10 +51,10 @@ export const siteConfig = {
       summary:
         "Made CKKS homomorphic-encryption inference fast enough to explain its own predictions with KernelSHAP. The network (784→128→128→10 with a polynomial activation), its weights and the activation coefficients stay exactly as the team gave them; only how CKKS evaluates them changed, and every result is checked against the plaintext forward pass.",
       metrics: [
-        { label: "Encrypted forward pass", value: "307× faster" },
-        { label: "KernelSHAP over HE (baseline est.)", value: "≈3.6 h → 11 s" },
-        { label: "Max logit error", value: "9.4e-3 → 3.7e-8" },
-        { label: "Encrypted weights + TEE", value: "301× faster" },
+        { label: "Encrypted forward pass", value: "315× faster" },
+        { label: "KernelSHAP over HE (baseline est.)", value: "≈5.8 h → 17.7 s" },
+        { label: "Max logit error", value: "9.4e-3 → 4.7e-8" },
+        { label: "Encrypted weights + TEE", value: "298× faster" },
       ],
       bullets: [
         "Packed each layer into one ciphertext with a hybrid-diagonal matrix-vector product and baby-step/giant-step rotations (GAZELLE, Halevi–Shoup): about 25 rotations per layer instead of 1,664 for layer 1.",
@@ -62,6 +64,7 @@ export const siteConfig = {
         "Tests show real CKKS matches the plaintext model in both scenarios and batched queries never leak into each other.",
       ],
       skills: ["Python", "CKKS", "Pyfhel / Microsoft SEAL", "KernelSHAP", "NumPy"],
+      caseStudy: "ckks-encrypted-inference",
     },
     {
       title: "Comparative genomics of Lactobacillus strains",
@@ -81,14 +84,24 @@ export const siteConfig = {
       ],
       skills: ["Python", "R", "Conda", "BUSCO", "Prokka", "Panaroo", "IQ-TREE"],
       link: "https://github.com/ceydaakin/genomics-pipeline",
+      caseStudy: "genomics-pipeline",
     },
   ],
   projects: [
+    {
+      name: "Bloom Blast",
+      description:
+        "An original tap-blast puzzle game in Unity 6, playable in the browser: 50 data-driven levels in five areas, rockets with chain reactions and a star-based garden meta loop. Every rule lives in a pure C# core covered by 39 NUnit tests, and move counts are tuned by a bot that plays each level 300 times.",
+      link: "https://ceydaakin.github.io/bloom-blast/",
+      caseStudy: "bloom-blast",
+      skills: ["Unity 6", "C#", ".NET", "NUnit"],
+    },
     {
       name: "Agentic RAG",
       description:
         "An AI agent built from scratch with a custom ReAct loop (no LangChain) that chooses among six tools, retrieves with dense vectors plus BM25 merged by Reciprocal Rank Fusion, streams answers over SSE, and cites a source for every answer.",
       link: "https://github.com/ceydaakin/agentic-rag",
+      caseStudy: "agentic-rag",
       skills: ["Python", "FastAPI", "ChromaDB", "LLM APIs"],
     },
     {
@@ -96,7 +109,16 @@ export const siteConfig = {
       description:
         "A concurrent web crawler and real-time search engine written in Go, built for ITU's BLG483E course.",
       link: "https://github.com/ceydaakin/web-crawler",
+      caseStudy: "concurrent-web-crawler",
       skills: ["Go", "Concurrency"],
+    },
+    {
+      name: "Company Intel AI",
+      description:
+        "A full-stack tool for VC analysts: an AI report, a deterministic 0–100 Deal Attractiveness Score computed server-side, and a one-page memo. Async FastAPI + PostgreSQL, React/TypeScript, Docker Compose, Prometheus and Grafana; 27 backend tests.",
+      link: "https://github.com/ceydaakin/company-intel-ai",
+      caseStudy: "company-intel-ai",
+      skills: ["React", "TypeScript", "FastAPI", "PostgreSQL", "Gemini"],
     },
     {
       name: "Competitor Analysis Pipeline",
@@ -109,12 +131,14 @@ export const siteConfig = {
       description:
         "A risk-controlled RAG gateway: sentence-level NLI verification plus distribution-free risk control (Learn-then-Test) bounds the unsupported-claim rate, and the gateway abstains when the bound can't be met.",
       link: "https://github.com/ceydaakin/Aletheia",
+      caseStudy: "aletheia",
       skills: ["Python", "RAG", "NLI"],
     },
     {
       name: "Five Live iOS Apps",
       description:
         "FamilyCode, SIGMA, Stamp Appraisal, Banknote ID and Retro ID ship from one shared React Native / Swift template: vision-LLM inference, subscriptions with server-to-server renewal webhooks, and one event dispatcher fanning out to Mixpanel, Firebase and Adjust.",
+      caseStudy: "ios-app-portfolio",
       skills: ["React Native", "Swift", "RevenueCat", "Adapty"],
     },
     {
@@ -122,17 +146,30 @@ export const siteConfig = {
       description:
         "Real-time American Sign Language recognition from hand and pose landmarks with a temporal transformer, running on-device.",
       link: "https://github.com/ceydaakin/asl-realtime",
+      caseStudy: "asl-realtime",
       skills: ["Python", "Transformers", "Computer Vision"],
     },
   ],
   experience: [
     {
-      company: "Vodafone, Consumer & Business Unit",
-      title: "Software Engineering Intern",
+      company: "Qualia",
+      title: "Forward Deployed Engineer",
+      dateRange: "Oct 2026 – Present",
+      caseStudy: "qualia-agent-integrations",
+      bullets: [
+        "Join customer meetings, turn their requests into scoped work and ship it, from the agent integration to the operator-facing fix.",
+        "Connected a vendor's MCP server to the AI agent platform as agent-callable tools through OAuth with dynamic client registration; every write goes through human approval.",
+        "Made Gmail and Outlook sends render the agent's Markdown as HTML by reading each action's JSON schema; an LLM eval took formatted mails from 0/10 to 10/10.",
+        "Shipped a read-only MongoDB query tool for operators with a server-owned tenant filter and field allowlist; every query is explain-checked and refused on a collection scan.",
+        "Replaced the Slack SDK's reconnect with a supervised one (2–60 s backoff, one alert only after 30 minutes down) after refused tokens crashed the process.",
+      ],
+    },
+    {
+      company: "Vodafone, Consumer Business Unit (CBU)",
+      title: "Software Test Intern, Offer Team",
       dateRange: "Jul 2026 – Present",
       bullets: [
-        "Build customer-facing features for enterprise mobile and web products inside an Agile delivery team.",
-        "Work through peer code review and CI/CD release pipelines at enterprise scale.",
+        "Test offer and campaign features of consumer mobile and web products inside an Agile delivery team, verifying each release through the CI/CD pipeline before it reaches customers.",
       ],
     },
     {
@@ -146,14 +183,13 @@ export const siteConfig = {
     },
     {
       company: "Sentez (Remote)",
-      title: "Mobile & Backend Developer",
+      title: "Mobile App Developer",
       dateRange: "Oct 2025 – Present",
+      caseStudy: "ios-app-portfolio",
       bullets: [
-        "Connected a vendor's MCP server to an AI agent platform as agent-callable tools through OAuth with dynamic client registration; every write goes through human approval.",
-        "Replaced the Slack SDK's reconnect with a supervised one (2–60 s backoff, one alert only after 30 minutes down) after refused tokens crashed the process.",
-        "Shipped a read-only MongoDB query tool for operators with a server-owned tenant filter and field allowlist; every query is explain-checked and refused on a collection scan.",
-        "Made Gmail and Outlook sends render the agent's Markdown as HTML by reading each action's JSON schema; an LLM eval took formatted mails from 0/10 to 10/10.",
-        "Own the subscription and billing module of a live iOS product (StoreKit, plan upgrades, renewal handling) on React Native and Swift/SwiftUI.",
+        "Own the subscription and billing module end to end (StoreKit in-app purchases, plan upgrades and renewal handling), powering the recurring revenue of a live iOS product.",
+        "Ship cross-platform features from a shared React Native codebase alongside native iOS (Swift/SwiftUI), including an edit-section module backed by Node.js and Firebase Cloud Functions.",
+        "Run user acquisition campaigns on Meta, TikTok Ads, Google Ads and Apple Search Ads with Adjust attribution; propose and A/B-test ad creative ideas and track KPIs in dashboards.",
       ],
     },
     {

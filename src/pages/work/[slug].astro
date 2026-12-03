@@ -1,0 +1,103 @@
+---
+import Base from "../../layouts/Base.astro";
+import { siteConfig } from "../../config";
+import { caseStudies, type CaseStudy } from "../../caseStudies";
+
+export function getStaticPaths() {
+  return caseStudies.map((study) => ({ params: { slug: study.slug }, props: { study } }));
+}
+
+interface Props {
+  study: CaseStudy;
+}
+
+const { study } = Astro.props;
+const accent = siteConfig.accentColor;
+const index = caseStudies.findIndex((s) => s.slug === study.slug);
+const next = caseStudies[(index + 1) % caseStudies.length];
+---
+
+<Base title={study.title} description={study.summary} path={`/work/${study.slug}/`}>
+  <main class="max-w-4xl mx-auto px-6 sm:px-8 pt-16 md:pt-32 pb-20">
+    <a href="/#projects" class="text-sm text-gray-500 hover:text-gray-800">&larr; Back to all work</a>
+
+    <header class="mt-8">
+      <p class="text-sm font-mono uppercase tracking-wide" style={`color: ${accent}`}>{study.kind}</p>
+      <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900 mt-2">{study.title}</h1>
+      <p class="text-lg text-gray-700 mt-3">
+        {study.role && <span>{study.role} · </span>}{study.org}
+        <span class="text-gray-500"> · {study.dateRange}</span>
+      </p>
+      <div class="w-[75px] h-[5px] mt-4 rounded-full" style={`background-color: ${accent}`}></div>
+      <p class="text-lg sm:text-xl leading-relaxed text-gray-600 mt-6">{study.summary}</p>
+    </header>
+
+    {
+      study.metrics && study.metrics.length > 0 && (
+        <dl class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-10">
+          {study.metrics.map((m) => (
+            <div class="rounded-md bg-gray-50 border border-gray-100 p-4">
+              <dt class="text-xs text-gray-500">{m.label}</dt>
+              <dd class="text-xl font-bold leading-snug tabular-nums" style={`color: ${accent}`}>{m.value}</dd>
+            </div>
+          ))}
+        </dl>
+      )
+    }
+
+    {
+      study.sections.map((section) => (
+        <section class="mt-12">
+          <h2 class="text-2xl font-bold text-gray-900">{section.heading}</h2>
+          {section.paragraphs?.map((p) => (
+            <p class="text-base sm:text-lg leading-relaxed text-gray-600 mt-4">{p}</p>
+          ))}
+          {section.bullets && (
+            <ul class="space-y-3 mt-4">
+              {section.bullets.map((b) => (
+                <li class="flex items-start">
+                  <span class="inline-block w-1.5 h-1.5 rounded-full mt-2.5 mr-3 flex-shrink-0" style={`background-color: ${accent}`} />
+                  <span class="text-base sm:text-lg text-gray-600">{b}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+      ))
+    }
+
+    <section class="mt-12">
+      <h2 class="text-2xl font-bold text-gray-900">Stack</h2>
+      <div class="flex flex-wrap gap-2 mt-4">
+        {study.stack.map((s) => (
+          <span class="px-3 py-1.5 bg-gray-900 text-white rounded-md text-sm font-medium">{s}</span>
+        ))}
+      </div>
+    </section>
+
+    {
+      study.links && study.links.length > 0 && (
+        <section class="mt-10 flex flex-wrap gap-4">
+          {study.links.map((l) => (
+            <a
+              href={l.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-block px-4 py-2 rounded-md border text-sm font-medium hover:bg-gray-50"
+              style={`border-color: ${accent}; color: ${accent}`}
+            >
+              {l.label} &nearr;
+            </a>
+          ))}
+        </section>
+      )
+    }
+
+    <nav class="mt-16 pt-8 border-t border-gray-200 flex justify-between text-sm">
+      <a href="/#projects" class="text-gray-500 hover:text-gray-800">&larr; All work</a>
+      <a href={`/work/${next.slug}/`} class="font-medium hover:underline" style={`color: ${accent}`}>
+        Next: {next.title} &rarr;
+      </a>
+    </nav>
+  </main>
+</Base>

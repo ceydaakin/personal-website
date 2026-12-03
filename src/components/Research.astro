@@ -70,6 +70,15 @@ const hasResearch = siteConfig.research && siteConfig.research.length > 0;
                     </div>
                   )}
 
+{item.caseStudy && (
+                    <a
+                      href={`/work/${item.caseStudy}/`}
+                      class="inline-block mt-4 mr-4 text-sm font-medium underline underline-offset-4"
+                      style={`color: ${siteConfig.accentColor}`}
+                    >
+                      Read the case study &rarr;
+                    </a>
+                  )}
                   {item.link && (
                     <a
                       href={item.link}

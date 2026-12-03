@@ -2,8 +2,58 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://ceydaakin.vercel.app/</loc>
-    <lastmod>2026-11-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://ceydaakin.vercel.app/work/qualia-agent-integrations/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ceydaakin.vercel.app/work/ckks-encrypted-inference/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ceydaakin.vercel.app/work/bloom-blast/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ceydaakin.vercel.app/work/aletheia/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ceydaakin.vercel.app/work/asl-realtime/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ceydaakin.vercel.app/work/concurrent-web-crawler/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ceydaakin.vercel.app/work/company-intel-ai/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ceydaakin.vercel.app/work/agentic-rag/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ceydaakin.vercel.app/work/ios-app-portfolio/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ceydaakin.vercel.app/work/genomics-pipeline/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <priority>0.8</priority>
   </url>
 </urlset>

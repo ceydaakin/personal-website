@@ -8,6 +8,8 @@ Based on [RyanFitzgerald/devportfolio](https://github.com/RyanFitzgerald/devport
 
 All text lives in `src/config.ts` (about, skills, projects, experience, education). Removing a section's array hides that section.
 
+Long-form case studies live in `src/caseStudies.ts` and are served at `/work/<slug>/` by `src/pages/work/[slug].astro`. A card in `config.ts` links to one through its `caseStudy` slug. When you add or rename a case study, add its URL to `public/sitemap.xml`. Case-study facts come only from the master CV and each project's README, with numbers quoted as measured there.
+
 ## Commands
 
 ```sh
