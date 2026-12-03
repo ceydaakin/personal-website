@@ -13,8 +13,7 @@ export function Hero() {
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   // Background layers drift at different speeds; the headline lifts slightly as the hero leaves.
-  const slow = useTransform(scrollYProgress, [0, 1], ["0%", reduce ? "0%" : "18%"]);
-  const fast = useTransform(scrollYProgress, [0, 1], ["0%", reduce ? "0%" : "42%"]);
+  const slow = useTransform(scrollYProgress, [0, 1], ["0%", reduce ? "0%" : "30%"]);
   const lift = useTransform(scrollYProgress, [0, 1], ["0%", reduce ? "0%" : "-12%"]);
   const fade = useTransform(scrollYProgress, [0.25, 1], [1, reduce ? 1 : 0.25]);
   const { hero, social } = siteConfig;
@@ -27,15 +26,9 @@ export function Hero() {
 
   return (
     <section id="top" ref={ref} data-tone="paper" className="relative isolate min-h-[100svh] overflow-hidden">
-      <motion.div aria-hidden style={{ y: slow }} className="hero-grid absolute inset-0 -z-10" />
-      <motion.div
-        aria-hidden
-        style={{ y: fast }}
-        className="hero-glow absolute -right-[20vw] -top-[25vw] -z-10 h-[70vw] w-[70vw] rounded-full"
-      />
       <motion.span
         aria-hidden
-        style={{ y: fast }}
+        style={{ y: slow }}
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 1.6, ease: EASE, delay: 0.2 }}

@@ -2,8 +2,8 @@
 @import "lenis/dist/lenis.css";
 
 @theme {
-  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "Geist Mono", ui-monospace, monospace;
+  --font-sans: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Fragment Mono", ui-monospace, monospace;
   --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
 }
 
@@ -39,18 +39,38 @@ html[data-tone="stone"] {
   --bg: #e7e1d4;
   --card: rgb(255 255 255 / 0.4);
 }
-html[data-tone="ink"] {
-  --bg: #121211;
-  --fg: #eeeae1;
-  --muted: #98948a;
-  --line: rgb(238 234 225 / 0.14);
-  --accent: #e07a4b;
-  --card: rgb(255 255 255 / 0.03);
+html[data-tone="sand"] {
+  --bg: #ddd4bf;
+  --muted: #5f5a4f;
+  --line: rgb(20 20 19 / 0.16);
+  --card: rgb(255 255 255 / 0.3);
+}
+/* The close of the page is a full colour field, not a dark block. */
+html[data-tone="ember"] {
+  --bg: #b4421b;
+  --fg: #f7efe3;
+  --muted: rgb(247 239 227 / 0.74);
+  --line: rgb(247 239 227 / 0.28);
+  --accent: #1d1410;
+  --card: rgb(255 255 255 / 0.06);
 }
 
 body {
   font-family: var(--font-sans);
+  font-optical-sizing: auto;
   background: transparent;
+}
+
+/* Paper grain over the whole page: an SVG noise tile, multiplied so it only darkens. */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  opacity: 0.09;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 ::selection {
@@ -94,15 +114,25 @@ li {
 /* Type */
 .display {
   font-size: clamp(3.4rem, 11vw, 11.5rem);
-  line-height: 0.88;
-  letter-spacing: -0.06em;
+  line-height: 0.86;
+  letter-spacing: -0.055em;
   font-weight: 500;
 }
 .display-md {
   font-size: clamp(2.6rem, 6.6vw, 6.5rem);
-  line-height: 0.92;
-  letter-spacing: -0.055em;
+  line-height: 0.9;
+  letter-spacing: -0.05em;
   font-weight: 500;
+}
+.label-num {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.35rem;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--accent);
+  margin-right: 0.45rem;
+  vertical-align: -2px;
 }
 .hero-display {
   font-size: clamp(3.1rem, 8.6vw, 9.5rem);
@@ -234,17 +264,6 @@ button:focus-visible {
 }
 
 /* Hero */
-.hero-grid {
-  background-image: linear-gradient(var(--line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--line) 1px, transparent 1px);
-  background-size: 96px 96px;
-  mask-image: radial-gradient(ellipse 70% 60% at 70% 30%, black 0%, transparent 75%);
-  opacity: 0.55;
-}
-.hero-glow {
-  background: radial-gradient(circle at center, color-mix(in oklab, var(--accent) 22%, transparent) 0%, transparent 62%);
-  filter: blur(20px);
-}
 .hero-mark {
   font-size: clamp(16rem, 42vw, 44rem);
   color: transparent;

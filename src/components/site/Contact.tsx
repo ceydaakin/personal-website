@@ -12,7 +12,7 @@ export function Contact() {
   ];
 
   return (
-    <section id="contact" data-tone="ink" className="section section-last">
+    <section id="contact" data-tone="ember" className="section section-last">
       <div className="wrap">
         <div id="education" className="grid gap-y-8 md:grid-cols-12">
           <div className="md:col-span-3">

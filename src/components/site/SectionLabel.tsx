@@ -11,7 +11,8 @@ export function SectionLabel({ index, children }: { index: string; children: str
       viewport={{ once: true, amount: 1 }}
       transition={{ duration: 0.8, ease: EASE }}
     >
-      <span className="text-[var(--accent)]">({index})</span> {children}
+      <span className="label-num">{index}</span>
+      {children}
     </motion.p>
   );
 }

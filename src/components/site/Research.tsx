@@ -30,7 +30,7 @@ function Metric({ value }: { value: string }) {
 
 export function Research() {
   return (
-    <section id="research" data-tone="ink" className="section">
+    <section id="research" data-tone="sand" className="section">
       <div className="wrap">
         <div className="grid gap-y-8 md:grid-cols-12">
           <div className="md:col-span-3">
