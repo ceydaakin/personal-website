@@ -195,8 +195,8 @@ export const siteConfig = {
       ],
     },
     {
-      company: "Vodafone, Consumer Business Unit (CBU)",
-      title: "Software Test Intern, Offer Team",
+      company: "Vodafone",
+      title: "CBU Offer Intern",
       dateRange: "Jul 2026 – Present",
       skills: ["CI/CD", "Agile"],
       bullets: [
